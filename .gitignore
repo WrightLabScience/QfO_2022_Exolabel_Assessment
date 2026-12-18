@@ -1,0 +1,10 @@
+# generic-ish gitignore
+# leading slash to enforce a Data directory in the repo root
+# trailing slash to enforce matching Data as a directory
+/Data/
+# this is redundant when we ignore the directory
+# Data/*
+# globbing is the wrong-ish choice as it might match things we don't intend
+# *DS_Store
+# this should match the root level `.DS_Store` and subdirectory level `.DS_Store` files
+.DS_Store

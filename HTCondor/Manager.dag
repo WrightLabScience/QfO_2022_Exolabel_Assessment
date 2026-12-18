@@ -1,0 +1,33 @@
+# Manager
+
+# given a tarball, unpack it into the DAG's local directory and build an
+# all-vs-all comparison encompassing every file that hits for a supplied
+# regular expression target
+
+# this manager setup is not appropriate for large-ish pieces of data,
+# 1 - because we shouldn't home large-ish pieces of data on the submit node
+# 2 - because we're not doing any system side gymnastics to deal with large-ish
+# numbers of input files
+# 3 - the CVMFS is being ... deprecated-ish? maybe? container management
+# is / has changed on the grid, and this is still using the CVMFS
+
+# ManagerStart.sh ingests a config.json and builds NodeA's Run.dag
+# according to the the files it detects
+
+# CONDITIONS
+# an appropriately structured json file can be used to specify a given tarball,
+# the subdag is built on the fly from system level queries of appropriately
+# matching files contained in that tarball
+
+SUBDAG EXTERNAL A NodeA/Run.dag
+JOB B NodeB/Run.sub
+
+SCRIPT PRE A ManagerStart.sh
+SCRIPT POST A PostSearch.sh
+# our last post script always pulls double duty as node success and dag success
+SCRIPT POST B ManagerEnd.sh
+
+PARENT A CHILD B
+
+RETRY A 5
+

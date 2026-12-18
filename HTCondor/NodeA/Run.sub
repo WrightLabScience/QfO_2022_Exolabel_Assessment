@@ -1,0 +1,29 @@
+universe = vanilla
+executable = NodeA/Run.sh
+log = NodeA/LogFiles/out.$(PersistentID).log
+output = NodeA/LogFiles/out.$(PersistentID).out
+error = NodeA/LogFiles/out.$(PersistentID).err
+
+# as per advice, 31000 will keep jobs away from RHEL 6
+
+requirements = Arch == "X86_64" && HAS_SINGULARITY == True && OSG_HOST_KERNEL_VERSION >= 31000
+request_cpus = $(RequestCpus)
+request_memory = $(RequestMemory)
+request_disk = $(RequestDisk)
++SingularityImage = "$(SingularityImage)"
+
+# preserve_relative_paths = FALSE by default
+# meaning these all land in the working directory
+transfer_input_files = NodeA/Run.R, \
+  $(InputA), \
+  $(InputB)
+
+# no retry statements, retry is handled by DAG
+
+# these jobs should not take more than 5 hours, auto remove them if they're still running
+# periodic_remove = (JobStatus == 2) && ((CurrentTime - EnteredCurrentStatus) > (5 * 3600))
+
+
+arguments = $(PersistentID) $(InputA) $(InputB)
+
+queue

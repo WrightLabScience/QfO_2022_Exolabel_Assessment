@@ -1,0 +1,13 @@
+ENV GET PYTHONPATH
+
+SUBMIT-DESCRIPTION CHRONOS {
+  executable = ./Watcher/simple_watch.sh
+  arguments  = "PLACEHOLDER"
+  output     = Watcher/job.out
+  error      = Watcher/job.err
+  log        = Watcher/time.log
+  universe   = local
+  getenv     = PYTHONPATH,CONDOR_CONFIG
+}
+
+SERVICE WATCHER CHRONOS

@@ -1,0 +1,30 @@
+universe = vanilla
+executable = NodeB/Run.sh
+log = NodeB/LogFiles/out.$(Process).log
+output = NodeB/LogFiles/out.$(Process).out
+error = NodeB/LogFiles/out.$(Process).err
+
+# as per advice, 31000 will keep jobs away from RHEL 6
+# unlike node A, the submit file here is not being managed by dagman
+# and is not getting passed VARS by a DAG file
+
+requirements = Arch == "X86_64" && HAS_SINGULARITY == True && OSG_HOST_KERNEL_VERSION >= 31000
+request_cpus = 1
+request_memory = 32GB
+request_disk = 20GB
++SingularityImage = "/cvmfs/singularity.opensciencegrid.org/npcooley/synextend:slim.1.23.2"
+
+# preserve_relative_paths = FALSE by default
+# meaning these all land in the working directory
+transfer_input_files = NodeB/Run.R, \
+  all_tables.tar.gz
+
+# no retry statements, retry is handled by DAG
+
+# these jobs should not take more than 5 hours, auto remove them if they're still running
+# periodic_remove = (JobStatus == 2) && ((CurrentTime - EnteredCurrentStatus) > (5 * 3600))
+
+
+arguments = $(Process)
+
+queue
